@@ -328,3 +328,6 @@ Grace Nelson,23,gace.nelson@examle.com
 Anthony Hill,41,anthony.hill@examle.com
 Isabella Rivera,21,isabella.rivera@examle.com
 ```
+
+## Лицензия
+MIT License
