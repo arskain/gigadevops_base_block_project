@@ -330,4 +330,7 @@ Isabella Rivera,21,isabella.rivera@examle.com
 ```
 
 ## Лицензия
+```text
 MIT License
+```
+
