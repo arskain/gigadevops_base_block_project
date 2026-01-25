@@ -1,0 +1,13 @@
+[Unit]
+Description=Proxy API Service
+After=network.target redis.service
+
+[Service]
+Type=simple
+ExecStart=/opt/proxy/venv/bin/python /opt/proxy/cache-api.py
+WorkingDirectory=/opt/proxy
+Restart=always
+User=root
+
+[Install]
+WantedBy=multi-user.target

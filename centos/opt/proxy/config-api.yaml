@@ -1,0 +1,11 @@
+server:
+  host: "0.0.0.0"
+  port: 5000
+
+backend:
+  url: "http://10.10.10.10:8080/user"
+
+redis:
+  host: "127.0.0.1"
+  port: 6379
+  ttl: 300
