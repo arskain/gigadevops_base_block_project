@@ -1,3 +1,77 @@
+# Proxy + Redis Cache + Go Backend  
+Лабораторный проект: двухмашинная архитектура с кэшированием и жёсткой сетевой сегментацией
+
+## Общая идея проекта
+
+Две виртуальные машины в VirtualBox, соединённые только через **Internal Network**:
+
+- **Ubuntu 24.04 LTS** — Backend (Go) + PostgreSQL
+  Порт 8080 доступен **только** с адреса прокси (10.10.10.20)
+- **CentOS Stream 9** — Proxy (Flask) + Redis
+  Публичная точка входа на порту 5000
+
+Цель — показать:
+- изоляцию backend через firewall
+- кэширование ответов в Redis
+- systemd-сервисы на обеих ОС
+- минимальную, но правильную сетевую модель
+- сборку пакетов (.deb / .rpm)
+
+## Технологический стек
+
+| Компонент         | ОС            | Технология               | Порт  | Примечание                                 |
+|-------------------|---------------|--------------------------|-------|--------------------------------------------|
+| Backend API       | Ubuntu 24.04  | Go + lib/pq + yaml.v3    | 8080  | Только для 10.10.10.20                     |
+| База данных       | Ubuntu 24.04  | PostgreSQL 15+           | 5432  | Локально, без внешнего доступа             |
+| Proxy + Cache     | CentOS 9      | Python 3 + Flask + Redis | 5000  | Публичный API                              |
+| Кэш               | CentOS 9      | Redis                    | 6379  | bind 127.0.0.1, protected-mode yes         |
+| Сетевые правила   | Ubuntu        | ufw                      | —     | deny incoming, allow только от прокси      |
+| Сетевые правила   | CentOS        | firewalld                | —     | открываем только 5000/tcp                  |
+
+## Быстрый запуск (саммари)
+
+### На Ubuntu (backend-машина)
+
+```bash
+# 1. PostgreSQL + тестовые данные
+sudo apt update && sudo apt install -y postgresql golang-go
+# настроить базу, пользователя, залить users.csv ...
+
+# 2. Собрать и запустить backend
+cd ~/project/backend
+go mod tidy
+go build -o backend backend-api.go
+sudo cp backend /usr/local/bin/
+sudo systemctl enable --now backend
+
+# 3. Жёсткий firewall
+sudo ./rules.sh
+
+# 1. Redis + Python
+sudo dnf install -y redis python3 python3-pip
+sudo systemctl enable --now redis
+
+# 2. Proxy
+cd /opt/proxy
+python3 -m venv venv
+source venv/bin/activate
+pip install flask redis requests pyyaml
+
+sudo systemctl enable --now proxy
+
+# 3. Открыть порт
+sudo firewall-cmd --permanent --add-port=5000/tcp
+sudo firewall-cmd --reload
+
+## Проверка
+Должен идти через кэш со второго раза
+curl "http://10.10.10.20:5000/user?id=5"
+
+Ожидаемый результат:
+{"cached": true, "user": {"id": 5, "name": "Charlie Davis", "age": 35}}
+
+
+
 ## Компоненты
 
 ### 1. Backend API (Go)
