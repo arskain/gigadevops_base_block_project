@@ -1,0 +1,12 @@
+[Unit]
+Description=Go Backend API
+After=network.target postgresql.service
+
+[Service]
+ExecStart=/usr/local/bin/backend
+WorkingDirectory=/etc/backend
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
