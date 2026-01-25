@@ -230,3 +230,27 @@ RestartSec=5
 WantedBy=multi-user.target
 ```
 
+### users.csv
+```csv
+name,age,email
+John Doe,30,john.doe@examle.com
+Jane Switch,25,jane.smith@examle.com
+Bob Johnson,40,bob.johnson@examle.com
+Alice Brown,28,alice.brown@example.com
+Charlie Davis,35,charlie.davis@examle.com
+Eva Wilson,22,eva.wilson@examle.com
+George Harris,45,george.harris@examle.com
+Linda Clark,33,linda.clark@examle.com
+Michael Lewis,29,michael.lewis@examle.com
+Sarah Young,31,sarah.young@examle.com
+David Hall,37,david.hall@examle.com
+Olivia Allen,24,olivia.allen@examle.com
+James Wright,50,james.wright@examle.com
+Emily King,27,emily.king@examle.com
+Daniel Scott,32,daniel.scott@examle.com
+Sophia Adams,26,sophia.adams@examle.com
+Matthew Baker,39,matthew.baker@examle.com
+Grace Nelson,23,gace.nelson@examle.com
+Anthony Hill,41,anthony.hill@examle.com
+Isabella Rivera,21,isabella.rivera@examle.com
+```
